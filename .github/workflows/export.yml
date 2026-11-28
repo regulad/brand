@@ -1,0 +1,35 @@
+# Exports the brand assets from the Figma file into data/ and commits them
+# (src/export.py). Run it by hand after changing the file: Figma's webhooks
+# need a Professional plan, and the file's team is on Starter (AGENTS.md).
+name: Export from Figma
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# createCommitOnBranch refuses a branch that moved since the checkout, so
+# overlapping runs would fail rather than race; this makes them queue instead.
+concurrency:
+  group: export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The runner's own Python: the script uses only its standard library.
+      - name: Export and commit
+        run: python3 src/export.py
+        env:
+          # The Figma file "regulad", in regulad's team.
+          FIGMA_FILE_KEY: Xz8O1x5EpgDuOmPigOqlSn
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}

@@ -1,0 +1,33 @@
+# Dependabot keeps the workflow's actions (.github/workflows/) and the
+# pre-commit hooks' revisions (.pre-commit-config.yaml) current, weekly, as in
+# regulad/.github.
+#
+# An update waits until its release is two weeks old (`cooldown`). Security
+# updates don't wait: the cooldown doesn't apply to them.
+#
+# Its label is in regulad/.github's settings, which delete labels they don't
+# list.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    groups:
+      github-actions:
+        patterns: ["*"]
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    groups:
+      pre-commit:
+        patterns: ["*"]

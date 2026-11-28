@@ -1,0 +1,6 @@
+# LF everywhere, in the index and the working tree, whatever the cloning
+# machine's core.autocrlf.
+* text=auto eol=lf
+# Except the exports, which stay byte for byte what Figma rendered: Git never
+# converts their line endings.
+data/** -text
