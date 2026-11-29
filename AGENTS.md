@@ -40,10 +40,13 @@ as a git submodule at `regulad/brand` (README.md).
 ## Secrets
 
 `FIGMA_TOKEN` is an Actions secret from regulad/homelab: it lives in
-`tofu/figma`'s SOPS file, and `tofu/github` sets it here. It's a Figma
-personal access token with only the `file_content:read` scope. Figma has
-capped those at 90 days since 2025-04-28, so a run that fails with a 403 most
-likely needs a new token, made by Parker.
+`tofu/figma/secrets.sops.yaml` as `figma_pats.terraform-brand--figma`, and
+`tofu/github`'s `repo-1475998679.tf` sets it here. It's a Figma personal
+access token with only the `file_content:read` scope. Figma has capped those
+at 90 days since 2025-04-28, its API can't report a token's expiry, and the
+year-long plan access tokens are only for Organization and Enterprise plans.
+So a run that fails with a 403 most likely needs a new token, which Parker
+issues and homelab applies.
 
 ## Files in the root
 
